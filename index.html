@@ -3,262 +3,433 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Servicio Canino | Escuela de entrenamiento canino</title>
-<meta name="description" content="Servicio Canino: escuela de educación y entrenamiento canino en México. Obediencia, socialización, perros de servicio, apoyo emocional e identificación canina.">
+<title>Servicio Canino | Identificación y entrenamiento canino en México</title>
+<meta name="description" content="Escuela de entrenamiento canino en México. Obediencia, socialización, perros de servicio, apoyo emocional e identificación canina digital con código QR.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --azul:#1d3f8f; --azul2:#3b6fd6; --cielo:#dfe9ff;
-    --crema:#fffbea; --borde:#8a9cc4; --texto:#1b1b1b;
-    --naranja:#f28c1c; --verde:#2e8b3a;
+    --azul:#16337a; --azul2:#2457c5; --cielo:#eef3ff;
+    --naranja:#f28c1c; --naranja2:#d97400;
+    --texto:#1d2433; --gris:#5b6478; --linea:#e3e8f2; --blanco:#fff;
+    --radio:16px; --sombra:0 10px 30px rgba(22,51,122,.10);
   }
   *{box-sizing:border-box}
-  body{
-    margin:0; color:var(--texto);
-    font:14px/1.55 Verdana, Tahoma, Geneva, sans-serif;
-    background:#c9d6f0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='%23b6c6e8'%3E%3Ccircle cx='15' cy='20' r='5'/%3E%3Ccircle cx='8' cy='12' r='2.5'/%3E%3Ccircle cx='15' cy='9' r='2.5'/%3E%3Ccircle cx='22' cy='12' r='2.5'/%3E%3Ccircle cx='45' cy='50' r='5'/%3E%3Ccircle cx='38' cy='42' r='2.5'/%3E%3Ccircle cx='45' cy='39' r='2.5'/%3E%3Ccircle cx='52' cy='42' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
-  }
-  a{color:#0b3fb3}
-  a:visited{color:#5a2d91}
-  a:hover{color:#c0392b}
+  html{scroll-behavior:smooth}
+  body{margin:0; font:16px/1.6 "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--texto); background:#fff}
+  img{max-width:100%}
+  a{color:var(--azul2)}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+  h1,h2,h3{line-height:1.2; margin:0 0 12px}
+  h2{font-size:clamp(26px,3.4vw,36px); color:var(--azul)}
+  .sub{color:var(--gris); max-width:640px}
+  .centro{text-align:center} .centro .sub{margin:0 auto}
+  section{padding:80px 0}
+  .etiqueta{display:inline-block; font-size:13px; font-weight:600; color:var(--naranja2); background:#fff3e3; padding:4px 12px; border-radius:99px; margin-bottom:12px}
 
-  .marco{
-    max-width:900px; margin:18px auto; background:#fff;
-    border:2px solid var(--azul); box-shadow:4px 4px 0 rgba(0,0,0,.25);
-  }
+  /* Botones */
+  .btn{display:inline-flex; align-items:center; gap:8px; font:600 16px "Poppins",sans-serif; text-decoration:none; padding:14px 26px; border-radius:99px; border:0; cursor:pointer; transition:.2s}
+  .btn-pri{background:var(--naranja); color:#fff; box-shadow:0 8px 20px rgba(242,140,28,.35)}
+  .btn-pri:hover{background:var(--naranja2); transform:translateY(-2px)}
+  .btn-sec{background:#fff; color:var(--azul); border:2px solid var(--azul)}
+  .btn-sec:hover{background:var(--cielo)}
 
-  /* Encabezado */
-  .top{
-    background:linear-gradient(#4a7fe0,var(--azul));
-    color:#fff; padding:18px 20px; border-bottom:3px solid var(--naranja);
-    display:flex; align-items:center; gap:16px;
-  }
-  .logo{
-    width:64px; height:64px; flex:none; border-radius:50%;
-    background:#fff; border:3px solid var(--naranja);
-    display:grid; place-items:center; font:bold 24px "Trebuchet MS", Verdana, sans-serif; color:var(--azul);
-  }
-  .top h1{
-    margin:0; font:bold 28px/1.1 "Trebuchet MS", Verdana, sans-serif;
-    text-shadow:2px 2px 0 #0d2363; letter-spacing:.5px;
-  }
-  .top p{margin:4px 0 0; font-size:13px; color:#dfe9ff}
-  .top .pais{
-    margin-left:auto; font-size:11px; text-align:right;
-    background:rgba(0,0,0,.2); padding:6px 8px; border:1px solid rgba(255,255,255,.35);
-  }
+  /* Header */
+  header{position:sticky; top:0; z-index:50; background:rgba(255,255,255,.95); backdrop-filter:blur(8px); border-bottom:1px solid var(--linea)}
+  .barra{display:flex; align-items:center; gap:24px; height:72px}
+  .marca{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--azul); font-weight:700; font-size:18px}
+  .marca .logo{width:40px; height:40px; border-radius:50%; background:var(--azul); color:#fff; display:grid; place-items:center; font-size:15px; border:3px solid var(--naranja)}
+  header nav{display:flex; gap:22px; margin-left:auto}
+  header nav a{text-decoration:none; color:var(--texto); font-size:15px; font-weight:500}
+  header nav a:hover{color:var(--naranja2)}
+  header .btn{padding:10px 20px; font-size:14px}
+  @media (max-width:900px){header nav{display:none} header .btn{margin-left:auto}}
 
-  /* Menú */
-  nav{
-    background:var(--cielo); border-bottom:1px solid var(--borde);
-    padding:6px 10px; display:flex; flex-wrap:wrap; gap:6px;
-  }
-  nav a{
-    font:bold 12px Tahoma, Verdana, sans-serif; text-decoration:none; color:#14306e;
-    padding:5px 12px; background:linear-gradient(#fff,#d4def5);
-    border:1px solid; border-color:#fff #6d7fa8 #6d7fa8 #fff;
-  }
-  nav a:visited{color:#14306e}
-  nav a:hover{background:linear-gradient(#fff7d6,#ffd98a); color:#000}
-  nav a:active{border-color:#6d7fa8 #fff #fff #6d7fa8}
+  /* Hero */
+  .hero{background:linear-gradient(160deg,var(--cielo) 0%,#fff 60%); padding:70px 0 80px}
+  .hero .wrap{display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:center}
+  .hero h1{font-size:clamp(32px,4.6vw,50px); color:var(--azul)}
+  .hero h1 span{color:var(--naranja)}
+  .hero p{font-size:18px; color:var(--gris); margin:0 0 28px}
+  .hero .acciones{display:flex; flex-wrap:wrap; gap:12px}
+  .puntos{display:flex; flex-wrap:wrap; gap:18px; margin-top:28px; padding:0; list-style:none; font-size:14px; color:var(--gris)}
+  .puntos li{display:flex; align-items:center; gap:6px}
+  .puntos svg{flex:none}
 
-  /* Cintillo */
-  .cinta{
-    overflow:hidden; white-space:nowrap; background:#fff3c4;
-    border-bottom:1px dashed #d9b44a; font-size:12px; color:#6b4a00; padding:4px 0;
-  }
-  .cinta span{display:inline-block; padding-left:100%; animation:corre 28s linear infinite}
-  @keyframes corre{to{transform:translateX(-100%)}}
-  @media (prefers-reduced-motion:reduce){.cinta span{animation:none; padding-left:12px}}
+  /* Credencial */
+  .credencial{background:#fff; border-radius:20px; box-shadow:0 24px 60px rgba(22,51,122,.22); overflow:hidden; max-width:420px; margin-left:auto; transform:rotate(-2deg)}
+  .credencial .cab{background:linear-gradient(120deg,var(--azul),var(--azul2)); color:#fff; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; gap:14px}
+  .credencial .cab b{font-size:15px} .credencial .cab small{opacity:.8; font-size:11px; letter-spacing:1px}
+  .credencial .cuerpo{display:grid; grid-template-columns:110px 1fr; gap:16px; padding:20px}
+  .foto{width:110px; height:130px; border-radius:12px; background:var(--cielo); display:grid; place-items:center}
+  .dato{font-size:11px; color:var(--gris); text-transform:uppercase; letter-spacing:.5px}
+  .valor{font-weight:600; margin-bottom:6px; font-size:15px}
+  .credencial .pie{display:flex; justify-content:space-between; align-items:center; padding:14px 20px; border-top:1px dashed var(--linea); background:#fafbff}
+  .credencial .pie span{font-size:12px; color:var(--gris)}
+  .qr{width:58px; height:58px; background:conic-gradient(var(--texto) 25%,#fff 0 50%,var(--texto) 0 75%,#fff 0) 0 0/14px 14px; border:3px solid var(--texto); border-radius:4px}
+  @media (max-width:860px){.hero .wrap{grid-template-columns:1fr} .credencial{margin:10px auto 0}}
 
-  /* Cuerpo */
-  .cuerpo{display:grid; grid-template-columns:210px 1fr; gap:16px; padding:16px}
-  aside .caja{margin-bottom:14px}
-  .caja{border:1px solid var(--borde); background:#f6f8ff}
-  .caja h3{
-    margin:0; padding:5px 8px; font-size:12px; color:#fff;
-    background:linear-gradient(var(--azul2),var(--azul)); text-transform:uppercase; letter-spacing:.5px;
-  }
-  .caja ul{margin:0; padding:8px 8px 8px 24px; font-size:12px}
-  .caja li{margin:3px 0; list-style:square}
-  .caja p{margin:0; padding:8px; font-size:12px}
+  /* Tarjetas */
+  .grid{display:grid; gap:22px; margin-top:40px}
+  .g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+  @media (max-width:860px){.g3,.g2,.g4{grid-template-columns:1fr}}
+  .card{background:#fff; border:1px solid var(--linea); border-radius:var(--radio); padding:28px; box-shadow:var(--sombra)}
+  .card h3{font-size:19px; color:var(--azul)}
+  .card p{margin:0; color:var(--gris); font-size:15px}
+  .ico{width:52px; height:52px; border-radius:14px; background:#fff3e3; display:grid; place-items:center; margin-bottom:16px}
+  .num{width:40px; height:40px; border-radius:50%; background:var(--naranja); color:#fff; font-weight:700; display:grid; place-items:center; margin-bottom:14px}
 
-  .contador{
-    display:inline-block; margin-top:4px; padding:2px 6px;
-    font:bold 15px "Courier New", monospace; letter-spacing:3px;
-    background:#000; color:#3dff4f; border:2px inset #888;
-  }
-  .badge{
-    display:block; margin:6px auto 0; width:120px; padding:3px 0; text-align:center;
-    font:bold 9px Verdana, sans-serif; color:#fff; background:var(--verde);
-    border:1px solid #145a1e;
-  }
-  .badge.az{background:#555}
+  .fondo{background:var(--cielo)}
 
-  main section{margin-bottom:22px}
-  main h2{
-    margin:0 0 8px; padding:4px 8px; font:bold 18px "Trebuchet MS", Verdana, sans-serif;
-    color:var(--azul); background:var(--cielo); border-left:6px solid var(--naranja);
-  }
-  main h3{margin:14px 0 4px; font-size:14px; color:#14306e}
-  main p{margin:6px 0}
+  /* Bloques imagen-texto */
+  .bloque{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center}
+  .bloque + .bloque{margin-top:70px}
+  .bloque.inv .visual{order:2}
+  .visual{border-radius:24px; min-height:300px; background:linear-gradient(135deg,var(--azul),var(--azul2)); display:grid; place-items:center; position:relative; overflow:hidden}
+  .visual.nar{background:linear-gradient(135deg,var(--naranja),#f7b25c)}
+  .visual svg{opacity:.9}
+  .visual::after{content:""; position:absolute; inset:auto -40px -40px auto; width:180px; height:180px; border-radius:50%; background:rgba(255,255,255,.12)}
+  .lista{padding:0; list-style:none; margin:16px 0 0}
+  .lista li{padding-left:30px; position:relative; margin:10px 0; color:var(--gris)}
+  .lista li::before{content:""; position:absolute; left:0; top:5px; width:18px; height:18px; border-radius:50%; background:var(--naranja) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+  .aviso{margin-top:18px; padding:14px 16px; border-radius:12px; background:#fff8e8; border-left:4px solid var(--naranja); font-size:14px; color:#6b4a00}
+  @media (max-width:860px){.bloque{grid-template-columns:1fr} .bloque.inv .visual{order:0} .visual{min-height:220px}}
 
-  .tarjetas{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:8px}
-  .tarjeta{border:1px solid var(--borde); background:var(--crema); padding:10px}
-  .tarjeta h3{margin-top:0}
-  .tarjeta{border-top:4px solid var(--naranja)}
+  /* Formulario */
+  .form-wrap{display:grid; grid-template-columns:.9fr 1.1fr; gap:48px; align-items:start}
+  form{background:#fff; border-radius:20px; padding:32px; box-shadow:var(--sombra); border:1px solid var(--linea)}
+  .campos{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .campo{display:flex; flex-direction:column; gap:6px}
+  .campo.full{grid-column:1/-1}
+  label{font-size:14px; font-weight:500}
+  input,select,textarea{font:15px "Poppins",sans-serif; padding:12px 14px; border:1px solid #cfd7e6; border-radius:10px; background:#fbfcff; width:100%}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--azul2); border-color:transparent}
+  .check{display:flex; gap:10px; align-items:flex-start; font-size:13px; color:var(--gris); margin:16px 0}
+  .check input{width:auto; margin-top:4px}
+  form .btn{width:100%; justify-content:center}
+  @media (max-width:860px){.form-wrap{grid-template-columns:1fr} .campos{grid-template-columns:1fr}}
 
-  .aviso{
-    margin-top:10px; padding:8px 10px; font-size:12px;
-    background:#fff3c4; border:1px solid #d9b44a;
-  }
-  .aviso b{color:#8a5a00}
+  /* FAQ */
+  .faq{max-width:780px; margin:40px auto 0}
+  details{background:#fff; border:1px solid var(--linea); border-radius:12px; margin-bottom:12px; padding:0 20px}
+  summary{cursor:pointer; list-style:none; padding:18px 0; font-weight:600; color:var(--azul); display:flex; justify-content:space-between; gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+"; font-size:22px; line-height:1; color:var(--naranja)}
+  details[open] summary::after{content:"–"}
+  details p{margin:0 0 18px; color:var(--gris)}
 
-  .qr{display:flex; gap:12px; align-items:center}
-  .qr .cuadro{
-    width:72px; height:72px; flex:none; border:2px solid #000;
-    background:
-      conic-gradient(#000 25%,#fff 0 50%,#000 0 75%,#fff 0) 0 0/18px 18px;
-  }
+  /* CTA final */
+  .cta{background:linear-gradient(120deg,var(--azul),var(--azul2)); color:#fff; border-radius:28px; padding:56px 32px; text-align:center}
+  .cta h2{color:#fff} .cta p{color:#dbe5ff; margin:0 auto 26px; max-width:560px}
 
-  .arriba{font-size:11px; text-align:right; display:block}
+  footer{background:#0f2459; color:#c4d1f2; padding:50px 0 24px; font-size:14px}
+  .pie-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:32px}
+  footer h4{color:#fff; margin:0 0 12px; font-size:15px}
+  footer a{color:#c4d1f2; text-decoration:none; display:block; margin:6px 0}
+  footer a:hover{color:#fff}
+  .legal{border-top:1px solid rgba(255,255,255,.12); margin-top:36px; padding-top:18px; text-align:center; font-size:13px}
+  @media (max-width:760px){.pie-grid{grid-template-columns:1fr}}
 
-  footer{
-    border-top:3px solid var(--naranja); background:var(--azul); color:#dfe9ff;
-    text-align:center; font-size:11px; padding:12px;
-  }
-  footer a{color:#fff}
-  footer .mini{margin-top:4px; color:#9fb4e6}
-
-  hr.sep{border:0; height:2px; background:linear-gradient(90deg,transparent,var(--borde),transparent); margin:18px 0}
-
-  @media (max-width:720px){
-    .marco{margin:0; border-width:0 0 2px}
-    .cuerpo{grid-template-columns:1fr}
-    aside{order:2}
-    .tarjetas{grid-template-columns:1fr}
-    .top{flex-wrap:wrap}
-    .top .pais{margin-left:0}
-  }
+  /* WhatsApp flotante */
+  .wa{position:fixed; right:20px; bottom:20px; width:58px; height:58px; border-radius:50%; background:#25d366; display:grid; place-items:center; box-shadow:0 8px 24px rgba(0,0,0,.25); z-index:60}
+  .wa:hover{transform:scale(1.06)}
 </style>
 </head>
 <body>
-<div class="marco" id="inicio">
 
-  <header class="top">
-    <div class="logo" aria-hidden="true">SC</div>
-    <div>
-      <h1>Servicio Canino</h1>
-      <p>Escuela de entrenamiento canino</p>
-    </div>
-    <div class="pais">México<br>Información institucional</div>
-  </header>
-
-  <nav aria-label="Menú principal">
-    <a href="#inicio">Inicio</a>
-    <a href="#nosotros">Quiénes somos</a>
-    <a href="#entrenamiento">Adiestramiento</a>
-    <a href="#servicio">Perros de servicio</a>
-    <a href="#apoyo">Apoyo emocional</a>
-    <a href="#identificacion">Identificación</a>
-  </nav>
-
-  <div class="cinta" aria-hidden="true">
-    <span>Bienvenido a Servicio Canino &nbsp;|&nbsp; Obediencia básica &nbsp;|&nbsp; Socialización y conducta &nbsp;|&nbsp; Entrenamiento individualizado &nbsp;|&nbsp; Perros de servicio &nbsp;|&nbsp; Identificación canina con código QR</span>
+<header>
+  <div class="wrap barra">
+    <a class="marca" href="#inicio"><span class="logo">SC</span> Servicio Canino</a>
+    <nav aria-label="Menú principal">
+      <a href="#nosotros">Quiénes somos</a>
+      <a href="#entrenamiento">Adiestramiento</a>
+      <a href="#servicio">Perros de servicio</a>
+      <a href="#apoyo">Apoyo emocional</a>
+      <a href="#identificacion">Identificación</a>
+    </nav>
+    <a class="btn btn-pri" href="#solicitud">Solicitar</a>
   </div>
+</header>
 
-  <div class="cuerpo">
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <span class="etiqueta">Escuela de entrenamiento canino en México</span>
+      <h1>Entrenamiento e <span>identificación digital</span> para tu perro</h1>
+      <p>Educamos, entrenamos y orientamos sobre el manejo y cuidado de tu perro para que la convivencia sea más fácil. Además, creamos su ficha digital consultable con código QR.</p>
+      <div class="acciones">
+        <a class="btn btn-pri" href="#solicitud">Solicita tu ficha o entrenamiento</a>
+        <a class="btn btn-sec" href="#como-funciona">¿Cómo funciona?</a>
+      </div>
+      <ul class="puntos">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f28c1c" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>Planes según cada perro</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f28c1c" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>Trato respetuoso</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f28c1c" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>Ficha con código QR</li>
+      </ul>
+    </div>
 
-    <aside>
-      <div class="caja">
-        <h3>Información general</h3>
-        <ul>
-          <li><a href="#nosotros">La escuela</a></li>
-          <li><a href="#entrenamiento">Obediencia y socialización</a></li>
-          <li><a href="#servicio">Perros de servicio</a></li>
-          <li><a href="#apoyo">Apoyo emocional</a></li>
-          <li><a href="#identificacion">Identificación canina</a></li>
+    <div class="credencial" aria-label="Ejemplo de ficha de identificación canina">
+      <div class="cab"><b>Servicio Canino</b><small>FICHA DE IDENTIFICACIÓN</small></div>
+      <div class="cuerpo">
+        <div class="foto">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="#2457c5"><ellipse cx="32" cy="42" rx="13" ry="11"/><ellipse cx="16" cy="26" rx="6" ry="8"/><ellipse cx="27" cy="17" rx="6" ry="8"/><ellipse cx="38" cy="17" rx="6" ry="8"/><ellipse cx="49" cy="26" rx="6" ry="8"/></svg>
+        </div>
+        <div>
+          <div class="dato">Nombre</div><div class="valor">Kira</div>
+          <div class="dato">Raza</div><div class="valor">Labrador</div>
+          <div class="dato">Tipo</div><div class="valor">Apoyo emocional</div>
+        </div>
+      </div>
+      <div class="pie"><span>Escanea para ver<br>datos y cuidados</span><div class="qr"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIÉNES SOMOS -->
+<section id="nosotros">
+  <div class="wrap centro">
+    <span class="etiqueta">Quiénes somos</span>
+    <h2>Una escuela pensada en el perro y en su familia</h2>
+    <p class="sub">Somos un espacio de educación y entrenamiento canino. Te orientamos sobre el manejo y cuidado de tu perro, siempre cuidando su salud, su bienestar y con un trato respetuoso.</p>
+    <div class="grid g3" style="text-align:left">
+      <div class="card">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d97400" stroke-width="2"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10z"/></svg></div>
+        <h3>Bienestar primero</h3>
+        <p>La salud y el trato respetuoso del perro están en el centro de cada sesión.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d97400" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+        <h3>Atención individual</h3>
+        <p>Cada plan se adapta a la edad, el temperamento y las necesidades del perro.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#d97400" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg></div>
+        <h3>Ficha digital</h3>
+        <p>Identificación individual con datos de cuidado, consultable por enlace o QR.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADIESTRAMIENTO -->
+<section id="entrenamiento" class="fondo">
+  <div class="wrap centro">
+    <span class="etiqueta">Adiestramiento</span>
+    <h2>Áreas de entrenamiento</h2>
+    <p class="sub">Trabajamos por etapas para que tu perro aprenda a su ritmo y lo que aprende se mantenga en casa y en la calle.</p>
+    <div class="grid g3" style="text-align:left">
+      <div class="card">
+        <div class="num">1</div>
+        <h3>Obediencia básica</h3>
+        <p>Atención, llamada, permanencia y paseo con correa.</p>
+      </div>
+      <div class="card">
+        <div class="num">2</div>
+        <h3>Socialización y conducta</h3>
+        <p>Adaptación gradual a personas, otros animales y situaciones del día a día.</p>
+      </div>
+      <div class="card">
+        <div class="num">3</div>
+        <h3>Entrenamiento individual</h3>
+        <p>Un plan hecho a la medida según la edad, el temperamento y las necesidades de cada perro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIO / APOYO / ID -->
+<section>
+  <div class="wrap">
+    <div class="bloque" id="servicio">
+      <div class="visual">
+        <svg width="140" height="140" viewBox="0 0 64 64" fill="#fff"><ellipse cx="32" cy="42" rx="13" ry="11"/><ellipse cx="16" cy="26" rx="6" ry="8"/><ellipse cx="27" cy="17" rx="6" ry="8"/><ellipse cx="38" cy="17" rx="6" ry="8"/><ellipse cx="49" cy="26" rx="6" ry="8"/></svg>
+      </div>
+      <div>
+        <span class="etiqueta">Perros de servicio</span>
+        <h2>Entrenados para ayudar</h2>
+        <p class="sub">Los perros de servicio realizan tareas que ayudan a personas con discapacidad. Su formación depende de las funciones que vayan a cumplir.</p>
+        <ul class="lista">
+          <li>Evaluación del perro y de las tareas que necesita aprender</li>
+          <li>Entrenamiento según las funciones que cumplirá</li>
+          <li>Orientación para el manejo diario</li>
         </ul>
       </div>
+    </div>
 
-      <div class="caja">
-        <h3>Bienestar animal</h3>
-        <p>Durante el entrenamiento cuidamos la salud del perro y le damos siempre un trato respetuoso.</p>
+    <div class="bloque inv" id="apoyo">
+      <div class="visual nar">
+        <svg width="130" height="130" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10z"/></svg>
       </div>
-
-      <div class="caja">
-        <h3>Visitas</h3>
-        <p style="text-align:center">
-          Eres el visitante número<br>
-          <span class="contador">000427</span>
-          <span class="badge">HECHO EN MÉXICO</span>
-          <span class="badge az">PERROS FELICES</span>
-        </p>
+      <div>
+        <span class="etiqueta">Apoyo emocional</span>
+        <h2>Compañía que hace bien</h2>
+        <p class="sub">Los animales de apoyo emocional ayudan al bienestar emocional de la persona con su compañía, sin que necesariamente realicen tareas específicas.</p>
+        <div class="aviso"><b>Importante:</b> el acceso a lugares, el transporte y la documentación dependen de la normativa aplicable y de cada establecimiento o aerolínea. La ficha de identificación no es una certificación oficial.</div>
       </div>
-    </aside>
+    </div>
 
-    <main>
-      <section id="nosotros">
-        <h2>Bienvenidos</h2>
-        <p>Servicio Canino es una escuela de educación y entrenamiento canino. Te orientamos sobre el manejo y cuidado de tu perro para que la convivencia en casa y en la calle sea más fácil para todos.</p>
-      </section>
-
-      <section id="entrenamiento">
-        <h2>Áreas de entrenamiento</h2>
-        <div class="tarjetas">
-          <div class="tarjeta">
-            <h3>Obediencia básica</h3>
-            <p>Atención, llamada, permanencia y paseo con correa.</p>
-          </div>
-          <div class="tarjeta">
-            <h3>Socialización y conducta</h3>
-            <p>Adaptación poco a poco a personas, otros animales y situaciones del día a día.</p>
-          </div>
-          <div class="tarjeta">
-            <h3>Entrenamiento individual</h3>
-            <p>Un plan según la edad, el temperamento y las necesidades de cada perro.</p>
-          </div>
-        </div>
-        <a class="arriba" href="#inicio">▲ subir</a>
-      </section>
-
-      <hr class="sep">
-
-      <section id="servicio">
-        <h2>Perros de servicio</h2>
-        <p>Son perros entrenados para realizar tareas que ayudan a personas con discapacidad. Su formación cambia según las funciones que vayan a cumplir.</p>
-        <a class="arriba" href="#inicio">▲ subir</a>
-      </section>
-
-      <section id="apoyo">
-        <h2>Animales de apoyo emocional</h2>
-        <p>Su compañía ayuda al bienestar emocional de la persona, sin que necesariamente tengan que realizar tareas específicas.</p>
-        <div class="aviso">
-          <b>Importante:</b> el acceso a lugares, el transporte y la documentación dependen de la normativa aplicable y de cada establecimiento o transportista. La ficha de identificación no es una certificación oficial.
-        </div>
-        <a class="arriba" href="#inicio">▲ subir</a>
-      </section>
-
-      <hr class="sep">
-
-      <section id="identificacion">
-        <h2>Identificación canina</h2>
-        <div class="qr">
-          <div class="cuadro" aria-hidden="true"></div>
-          <p>Fichas digitales con la identificación individual del perro y sus datos de cuidado. Se consultan desde un enlace o escaneando un código QR.</p>
-        </div>
-        <a class="arriba" href="#inicio">▲ subir</a>
-      </section>
-    </main>
-
+    <div class="bloque" id="identificacion">
+      <div class="visual">
+        <svg width="130" height="130" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3z"/></svg>
+      </div>
+      <div>
+        <span class="etiqueta">Identificación canina</span>
+        <h2>Su ficha, siempre a la mano</h2>
+        <p class="sub">Una ficha digital con la identificación individual de tu perro y sus datos de cuidado.</p>
+        <ul class="lista">
+          <li>Consulta desde un enlace o escaneando el código QR</li>
+          <li>Datos de identificación y cuidado en un solo lugar</li>
+          <li>Útil si tu perro se pierde o queda al cuidado de alguien más</li>
+        </ul>
+        <p style="margin-top:22px"><a class="btn btn-pri" href="#solicitud">Solicitar ficha</a></p>
+      </div>
+    </div>
   </div>
+</section>
 
-  <footer>
-    <b>Servicio Canino</b> · Escuela de educación y entrenamiento canino<br>
-    <a href="https://serviciocanino.com/">serviciocanino.com</a> · © <span id="anio">2026</span> Todos los derechos reservados
-    <div class="mini">Mejor visto con cualquier navegador y con tu perro al lado</div>
-  </footer>
+<!-- CÓMO FUNCIONA -->
+<section id="como-funciona" class="fondo">
+  <div class="wrap centro">
+    <span class="etiqueta">Proceso</span>
+    <h2>¿Cómo funciona?</h2>
+    <div class="grid g4" style="text-align:left">
+      <div class="card"><div class="num">1</div><h3>Llena el formulario</h3><p>Cuéntanos sobre ti, tu perro y qué necesitas.</p></div>
+      <div class="card"><div class="num">2</div><h3>Te contactamos</h3><p>Revisamos tu caso y resolvemos tus dudas.</p></div>
+      <div class="card"><div class="num">3</div><h3>Plan o ficha</h3><p>Armamos el plan de entrenamiento o preparamos la ficha digital.</p></div>
+      <div class="card"><div class="num">4</div><h3>Listo</h3><p>Empiezan las sesiones o recibes tu ficha con enlace y QR.</p></div>
+    </div>
+  </div>
+</section>
 
-</div>
-<script>document.getElementById('anio').textContent=new Date().getFullYear();</script>
+<!-- FORMULARIO -->
+<section id="solicitud">
+  <div class="wrap form-wrap">
+    <div>
+      <span class="etiqueta">Solicitud</span>
+      <h2>Cuéntanos sobre tu perro</h2>
+      <p class="sub">Llena el formulario y te contactamos por WhatsApp para darte seguimiento.</p>
+      <ul class="lista">
+        <li>Sin compromiso</li>
+        <li>Respuesta personalizada</li>
+        <li>Tus datos se usan solo para contactarte</li>
+      </ul>
+    </div>
+
+    <form id="form">
+      <div class="campos">
+        <div class="campo full">
+          <label for="tipo">¿Qué necesitas?</label>
+          <select id="tipo" required>
+            <option value="">Selecciona una opción</option>
+            <option>Ficha de identificación canina</option>
+            <option>Obediencia básica</option>
+            <option>Socialización y conducta</option>
+            <option>Entrenamiento individual</option>
+            <option>Entrenamiento de perro de servicio</option>
+            <option>Información sobre apoyo emocional</option>
+          </select>
+        </div>
+        <div class="campo"><label for="nombre">Tu nombre</label><input id="nombre" required></div>
+        <div class="campo"><label for="tel">WhatsApp</label><input id="tel" type="tel" required></div>
+        <div class="campo"><label for="perro">Nombre del perro</label><input id="perro" required></div>
+        <div class="campo"><label for="raza">Raza</label><input id="raza"></div>
+        <div class="campo">
+          <label for="edad">Edad</label>
+          <select id="edad">
+            <option value="">Selecciona</option>
+            <option>Cachorro (menos de 1 año)</option>
+            <option>Adulto (1 a 7 años)</option>
+            <option>Senior (más de 7 años)</option>
+          </select>
+        </div>
+        <div class="campo"><label for="ciudad">Ciudad</label><input id="ciudad"></div>
+        <div class="campo full"><label for="msg">Comentarios</label><textarea id="msg" rows="3"></textarea></div>
+      </div>
+      <label class="check"><input type="checkbox" required> Acepto que usen mis datos para contactarme sobre esta solicitud.</label>
+      <button class="btn btn-pri" type="submit">Enviar solicitud</button>
+    </form>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="fondo">
+  <div class="wrap centro">
+    <span class="etiqueta">Dudas</span>
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq" style="text-align:left">
+      <details><summary>¿La ficha de identificación es una certificación oficial?</summary><p>No. Es una ficha digital de identificación y cuidado de tu perro. No sustituye documentos oficiales.</p></details>
+      <details><summary>¿Con la ficha puedo viajar en avión con mi perro?</summary><p>Depende de la normativa aplicable y de las políticas de cada aerolínea. Te recomendamos revisar sus requisitos antes de viajar.</p></details>
+      <details><summary>¿Qué diferencia hay entre un perro de servicio y uno de apoyo emocional?</summary><p>El perro de servicio está entrenado para realizar tareas que ayudan a una persona con discapacidad. El animal de apoyo emocional ayuda con su compañía y no necesariamente realiza tareas específicas.</p></details>
+      <details><summary>¿Cómo se consulta la ficha?</summary><p>Desde un enlace o escaneando el código QR con la cámara del celular.</p></details>
+      <details><summary>¿El entrenamiento es igual para todos los perros?</summary><p>No. Adaptamos cada plan a la edad, el temperamento y las necesidades de tu perro.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="wrap">
+    <div class="cta">
+      <h2>¿Listo para empezar con tu perro?</h2>
+      <p>Cuéntanos qué necesitas y te ayudamos a elegir el entrenamiento o la ficha ideal.</p>
+      <a class="btn btn-pri" href="#solicitud">Solicitar ahora</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="pie-grid">
+      <div>
+        <a class="marca" href="#inicio" style="color:#fff"><span class="logo">SC</span> Servicio Canino</a>
+        <p>Escuela de educación y entrenamiento canino en México.</p>
+      </div>
+      <div>
+        <h4>Servicios</h4>
+        <a href="#entrenamiento">Adiestramiento</a>
+        <a href="#servicio">Perros de servicio</a>
+        <a href="#apoyo">Apoyo emocional</a>
+        <a href="#identificacion">Identificación canina</a>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <a href="#" class="wa-link">WhatsApp</a>
+        <a href="https://serviciocanino.com/">serviciocanino.com</a>
+      </div>
+    </div>
+    <div class="legal">© <span id="anio">2026</span> Servicio Canino. Todos los derechos reservados.</div>
+  </div>
+</footer>
+
+<a class="wa wa-link" href="#" aria-label="Escríbenos por WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.7 11.8 11.8 0 004.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 001.8-1.2 2.2 2.2 0 00.1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+</a>
+
+<script>
+  // CAMBIA ESTE NÚMERO: código de país + número, sin espacios ni signos (ej. 5216121234567)
+  const WHATSAPP = "520000000000";
+
+  document.getElementById('anio').textContent = new Date().getFullYear();
+  document.querySelectorAll('.wa-link').forEach(a => {
+    a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Hola, quiero información sobre Servicio Canino.");
+    a.target = "_blank"; a.rel = "noopener";
+  });
+
+  document.getElementById('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const texto =
+      "Hola, quiero solicitar: " + v('tipo') + "\n" +
+      "Nombre: " + v('nombre') + "\n" +
+      "WhatsApp: " + v('tel') + "\n" +
+      "Perro: " + v('perro') + (v('raza') ? " (" + v('raza') + ")" : "") + "\n" +
+      (v('edad') ? "Edad: " + v('edad') + "\n" : "") +
+      (v('ciudad') ? "Ciudad: " + v('ciudad') + "\n" : "") +
+      (v('msg') ? "Comentarios: " + v('msg') : "");
+    window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto), "_blank");
+  });
+</script>
 </body>
 </html>
